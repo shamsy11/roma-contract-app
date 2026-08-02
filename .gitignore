@@ -1,0 +1,7 @@
+node_modules/
+.env
+build_output*/
+android_jdk/
+dist/
+*.log
+.DS_Store

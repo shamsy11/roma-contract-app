@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق عقد عقارات روما</title>
+    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Error Handling -->
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            alert("Error: " + msg + "\nLine: " + line + "\nURL: " + url);
+        };
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        (function(){
+            if (window.tailwind && typeof tailwind === 'object') {
+                tailwind.config = {
+                    theme: {
+                        extend: {
+                            fontFamily: {
+                                sans: ['Tajawal', 'sans-serif'],
+                            },
+                            colors: {
+                                gold: '#d4af37',
+                                'gold-dark': '#aa8c2c',
+                            }
+                        }
+                    }
+                };
+            } else {
+                var s = document.createElement('style');
+                s.textContent = [
+                    ':root{--gold:#d4af37;--gold-dark:#aa8c2c}',
+                    '.dark body{background:linear-gradient(180deg,#0f1115 0%,#111318 40%,#14171d 100%);color:#e5e7eb}',
+                    '.dark .bg-white{background-color:#121418}',
+                    '.dark .text-gray-700{color:#e5e7eb}',
+                    '.dark .text-gray-600{color:#d1d5db}',
+                    '.dark .text-gray-500{color:#9ca3af}',
+                    '.dark .border{border-color:#1f2937}',
+                    '.dark .bg-gray-100{background-color:#0f1115}',
+                    '.dark .bg-gray-200{background-color:#111318}',
+                    '.dark .bg-yellow-50{background-color:#1a1f12}',
+                    /* colors */
+                    '.text-gold{color:var(--gold)}',
+                    '.bg-gold{background-color:var(--gold)}',
+                    '.bg-gold-dark{background-color:var(--gold-dark)}',
+                    '.text-gray-500{color:#6b7280}',
+                    '.text-gray-600{color:#4b5563}',
+                    '.text-gray-700{color:#374151}',
+                    '.bg-gray-100{background-color:#f3f4f6}',
+                    '.bg-gray-200{background-color:#e5e7eb}',
+                    '.bg-gray-800{background-color:#1f2937}',
+                    '.bg-yellow-50{background-color:#fffbeb}',
+                    '.text-yellow-800{color:#92400e}',
+                    '.bg-white{background-color:#ffffff}',
+                    '.bg-white\\/20{background-color:rgba(255,255,255,0.2)}',
+                    '.bg-white\\/30{background-color:rgba(255,255,255,0.3)}',
+                    /* layout */
+                    '.flex{display:flex}',
+                    '.grid{display:grid}',
+                    '.grid-cols-1{grid-template-columns:1fr}',
+                    '.items-center{align-items:center}',
+                    '.justify-center{justify-content:center}',
+                    '.justify-around{justify-content:space-around}',
+                    '.sticky{position:sticky}',
+                    '.fixed{position:fixed}',
+                    '.relative{position:relative}',
+                    '.top-0{top:0}',
+                    '.bottom-0{bottom:0}',
+                    '.left-0{left:0}',
+                    '.right-0{right:0}',
+                    '.w-full{width:100%}',
+                    '.h-full{height:100%}',
+                    '.w-1\\/2{width:50%}',
+                    '.h-3\\/4{height:75%}',
+                    '.w-12{width:3rem}',
+                    '.h-12{height:3rem}',
+                    '.w-10{width:2.5rem}',
+                    '.h-10{height:2.5rem}',
+                    '.w-1\\[px]{width:1px}', /* not used; keep for safety */
+                    '.w-\\[1px]{width:1px}',
+                    '.h-\\[60px]{height:60px}',
+                    '.bottom-\\[65px]{bottom:65px}',
+                    /* spacing */
+                    '.p-2{padding:0.5rem}',
+                    '.p-3{padding:0.75rem}',
+                    '.p-4{padding:1rem}',
+                    '.p-5{padding:1.25rem}',
+                    '.p-6{padding:1.5rem}',
+                    '.px-3{padding-left:0.75rem;padding-right:0.75rem}',
+                    '.px-4{padding-left:1rem;padding-right:1rem}',
+                    '.py-2{padding-top:0.5rem;padding-bottom:0.5rem}',
+                    '.py-3{padding-top:0.75rem;padding-bottom:0.75rem}',
+                    '.gap-2{gap:0.5rem}',
+                    '.gap-3{gap:0.75rem}',
+                    '.gap-4{gap:1rem}',
+                    '.mt-2{margin-top:0.5rem}',
+                    '.mt-6{margin-top:1.5rem}',
+                    '.mb-1{margin-bottom:0.25rem}',
+                    '.mb-3{margin-bottom:0.75rem}',
+                    '.mb-4{margin-bottom:1rem}',
+                    '.mb-6{margin-bottom:1.5rem}',
+                    '.space-y-3>*+*{margin-top:0.75rem}',
+                    '.space-y-4>*+*{margin-top:1rem}',
+                    /* borders and radius */
+                    '.border{border:1px solid #e5e7eb}',
+                    '.border-b{border-bottom:1px solid #e5e7eb}',
+                    '.border-l{border-left:1px solid #e5e7eb}',
+                    '.border-gray-200{border-color:#e5e7eb}',
+                    '.border-gray-300{border-color:#d1d5db}',
+                    '.rounded{border-radius:0.25rem}',
+                    '.rounded-md{border-radius:0.375rem}',
+                    '.rounded-lg{border-radius:0.5rem}',
+                    '.rounded-xl{border-radius:0.75rem}',
+                    '.rounded-full{border-radius:9999px}',
+                    /* typography */
+                    '.text-center{text-align:center}',
+                    '.text-xs{font-size:0.75rem;line-height:1rem}',
+                    '.text-sm{font-size:0.875rem;line-height:1.25rem}',
+                    '.text-lg{font-size:1.125rem;line-height:1.75rem}',
+                    '.text-xl{font-size:1.25rem;line-height:1.75rem}',
+                    '.text-2xl{font-size:1.5rem;line-height:2rem}',
+                    '.font-bold{font-weight:700}',
+                    '.font-extrabold{font-weight:800}',
+                    '.opacity-90{opacity:0.9}',
+                    /* effects */
+                    '.shadow{box-shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px rgba(0,0,0,0.06)}',
+                    '.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,0.05)}',
+                    '.shadow-xl{box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04)}',
+                    '.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,0.25)}',
+                    '.ring-2{box-shadow:0 0 0 2px rgba(0,0,0,0.1)}',
+                    '.ring-white\\/60{box-shadow:0 0 0 2px rgba(255,255,255,0.6)}',
+                    /* gradients */
+                    '.bg-gradient-to-l{background-image:linear-gradient(to left,var(--gold),var(--gold-dark))}',
+                    '.bg-gradient-to-r{background-image:linear-gradient(to right,var(--gold),var(--gold-dark))}',
+                    /* responsive */
+                    '@media (min-width:768px){.md\\:flex-row-reverse{flex-direction:row-reverse}.md\\:block{display:block}.md\\:hidden{display:none}.md\\:h-full{height:100%}.md\\:w-1\\/3{width:33.333333%}}',
+                    '@media (min-width:640px){.sm\\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+                ].join(' ');
+                document.head.appendChild(s);
+            }
+            var accent = localStorage.getItem('romaAccent') || '#d4af37';
+            document.documentElement.style.setProperty('--accent', accent);
+            if (localStorage.getItem('romaDark') === '1') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <!-- المكتبات الخارجية الأساسية -->
+    <script src="lib/firebase-app-compat.js"></script>
+    <script src="lib/firebase-firestore-compat.js"></script>
+    
+    <!-- مكتبات أخرى -->
+    <script src="lib/html-to-image.js"></script>
+    <script src="lib/download.min.js"></script>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="lib/qrcode.min.js"></script>
+
+    <style>
+        body { 
+            background: linear-gradient(180deg, #f7f7f7 0%, #f3f4f6 40%, #f0f2f5 100%);
+            font-family: 'Tajawal', sans-serif; 
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a028; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a6851f; 
+        }
+
+        /* Inputs */
+        input[type="text"], input[type="date"], input[type="number"], select, textarea { 
+            transition: all 0.3s ease; 
+            border: 1px solid #e5e7eb; 
+        }
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 25%, transparent); 
+            outline: none; 
+        }
+
+        /* Buttons */
+        button {
+            transition: all 0.2s ease;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .contract-preview {
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e5e7eb;
+            background: white;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                opacity: 0; 
+                transform: translateX(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from { 
+                opacity: 0; 
+                transform: translateX(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+        
+        @keyframes scaleIn {
+            from { 
+                opacity: 0; 
+                transform: scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1); 
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+        
+        .animate-slide-in-left {
+            animation: slideInLeft 0.4s ease-out forwards;
+        }
+        
+        .animate-scale-in {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; }
+            .contract-container { transform: none !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Helpers -->
+    <script>
+        window.tafqit = function(number) {
+            var units = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+            var teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+            var tens = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+            var hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+            if (number == 0) return "صفر";
+
+            function convertGroup(n) {
+                if (n === 0) return "";
+                if (n < 10) return units[n];
+                if (n < 20) return teens[n - 10];
+                if (n < 100) {
+                    var u = n % 10;
+                    var t = Math.floor(n / 10);
+                    return (u > 0 ? units[u] + " و" : "") + tens[t];
+                }
+                if (n < 1000) {
+                    var h = Math.floor(n / 100);
+                    var r = n % 100;
+                    return hundreds[h] + (r > 0 ? " و" + convertGroup(r) : "");
+                }
+                return "";
+            }
+
+            var groups = [];
+            var n = number;
+            while (n > 0) {
+                groups.push(n % 1000);
+                n = Math.floor(n / 1000);
+            }
+
+            var result = "";
+            var scale = ["", "ألف", "مليون", "مليار", "تريليون"];
+
+            for (var i = groups.length - 1; i >= 0; i--) {
+                var val = groups[i];
+                if (val === 0) continue;
+
+                var text = convertGroup(val);
+                var scaleName = scale[i];
+
+                if (result !== "") result += " و";
+
+                if (i === 0) {
+                    result += text;
+                } else if (i === 1) {
+                    if (val === 1) result += "ألف";
+                    else if (val === 2) result += "ألفان";
+                    else if (val >= 3 && val <= 10) result += units[val] + " آلاف";
+                    else result += text + " ألفاً";
+                } else if (i === 2) {
+                    if (val === 1) result += "مليون";
+                    else if (val === 2) result += "مليونان";
+                    else if (val >= 3 && val <= 10) result += units[val] + " ملايين";
+                    else result += text + " مليوناً";
+                } else if (i === 3) {
+                    if (val === 1) result += "مليار";
+                    else if (val === 2) result += "ملياران";
+                    else if (val >= 3 && val <= 10) result += units[val] + " مليارات";
+                    else result += text + " ملياراً";
+                } else {
+                    result += text + " " + scaleName;
+                }
+            }
+
+            return result.trim();
+        };
+    </script>
+
+    <!-- التطبيق (تم الانتقال إلى Vite) -->
+    <script type="module" src="src/main.jsx"></script>
+</body>
+</html>

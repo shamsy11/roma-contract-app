@@ -1,0 +1,6 @@
+{
+  "appId": "com.roma.contractapp",
+  "appName": "عقارات روما",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "639225622164",
+    "project_id": "roma-app-77",
+    "storage_bucket": "roma-app-77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:639225622164:android:abb8a152507fc49fff0e81",
+        "android_client_info": {
+          "package_name": "roma.app99"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPulvprrmf5R0xUHybhCFV4-ArKW6ATyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
